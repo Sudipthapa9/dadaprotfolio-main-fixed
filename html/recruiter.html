@@ -1,173 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stylish Registration Form</title>
-  
-  <style>
-    :root {
-      --primary-color: #d5dbe8;
-      --secondary-color: #c6cde1;
-      --accent-color: #516da3;
-      --text-color: #d8e0e8;
-      --form-bg-color: rgba(119, 137, 137, 0.9);
-      --error-color: #ff4444;
-      --success-color: #00C851;
-      --transition: all 0.3s ease;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Segoe UI', 'Poppins', sans-serif;
-      color: var(--text-color);
-      line-height: 1.6;
-      position: relative;
-      min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 90px;
-      background: linear-gradient(to right, #434343, #000000);
-    }
-
-    .background {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: 100%;
-      background-image: url("../assets/image/bg.avif");
-      z-index: -1;
-      animation: zoomIn 20s ease-in-out forwards;
-    }
-
-    @keyframes zoomIn {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.1); }
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: rgba(0, 0, 0, 0.4);
-      padding: 15px 5%;
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 100;
-      opacity: 0;
-      transform: translateY(-20px);
-      animation: navbarFade 0.8s ease-out forwards;
-      animation-delay: 0.3s;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    @keyframes navbarFade {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .logo {
-      height: 50px;
-      width: auto;
-      border-radius: 50%;
-      transition: var(--transition);
-    }
-
-    .logo:hover {
-      transform: rotate(180deg);
-    }
-
-    .hamburger {
-      background: transparent;
-      border: none;
-      color: var(--text-color);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .container {
-      margin-top: 50px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .container img {
-      width: 300px;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      transition: transform 0.5s;
-    }
-
-    .container img:hover {
-      transform: scale(1.05);
-    }
-
-    /* Button style */
-    .if-yes-button {
-      background-color: var(--accent-color);
-      color: white;
-      padding: 12px 24px;
-      font-size: 1.2rem;
-      border: none;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: background-color 0.3s, transform 0.3s;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .if-yes-button:hover {
-      background-color: #3f5798;
-      transform: scale(1.05);
-    }
-  </style>
+  <meta name="theme-color" content="#080e10">
+  <meta name="description" content="Recruiter resources from Sudip Thapa.">
+  <title>For recruiters | Sudip Thapa</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../javascript/script.js" defer></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Primary">
+      <a class="brand" href="index.html">Sudip <span>Thapa</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <ul class="nav-links" id="site-nav">
+        <li><a href="index.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html" class="section-current">Résumé</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- Background -->
-  <div class="background"></div>
+  <main class="shell" id="main">
+    <header class="page-heading">
+      <h1>For recruiters</h1>
+      <p>My résumé, contact details, and a lighter look at my pitch.</p>
+    </header>
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <a class="logo-link" href="#">
-      <img src="../assets/image/Sudip Thapa (2).jpg" alt="Sudip Thapa" class="logo" />
-    </a>
-  </nav>
+    <div class="recruiter-layout">
+      <figure class="media-frame">
+        <img src="../assets/image/rere.png" alt="Meme captioned “So you’re telling me there’s a chance”" width="400" height="296">
+      </figure>
+      <div class="actions">
+        <a class="button button--primary" href="hire.html">Watch the video</a>
+        <a class="button" href="resume.html">View résumé</a>
+        <a class="text-link" href="contact.html">Contact me</a>
+      </div>
+    </div>
+  </main>
 
-  <!-- Main Content -->
-  <div class="container">
-    <img src="../assets/image/rere.png" alt="My Image" />
-
-    <!-- "If Yes" button linked to hire.html -->
-    <a href="hire.html" class="if-yes-button">If Yes</a>
-  </div>
-
-  <script>
-    const hamburger = document.getElementById('hamburger');
-    hamburger.addEventListener('click', () => {
-      alert("Hamburger menu clicked!");
-    });
-  </script>
-
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <small>© Sudip Thapa</small>
+      <a href="https://github.com/Sudipthapa9">GitHub</a>
+    </div>
+  </footer>
 </body>
-
 </html>

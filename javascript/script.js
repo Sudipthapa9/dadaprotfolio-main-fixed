@@ -1,69 +1,64 @@
-document.addEventListener("DOMContentLoaded", function () {
-    // Set current year in footer
-    document.getElementById('year').textContent = new Date().getFullYear();
-  
-    // Mobile menu toggle
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-    
-    hamburger.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      hamburger.innerHTML = navLinks.classList.contains('active') 
-        ? '<i class="fas fa-times"></i>' 
-        : '<i class="fas fa-bars"></i>';
-    });
-  
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
-      });
-    });
-  
-    // Scroll animations
-    const faders = document.querySelectorAll('.scroll-fade');
-    const sliders = document.querySelectorAll('.card');
-  
-    const appearOptions = {
-      threshold: 0.1,
-      rootMargin: "0px 0px -50px 0px"
-    };
-  
-    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('show');
-        observer.unobserve(entry.target);
-      });
-    }, appearOptions);
-  
-    faders.forEach(fader => {
-      appearOnScroll.observe(fader);
-    });
-  
-    sliders.forEach(slider => {
-      appearOnScroll.observe(slider);
-    });
-  
-    // Custom cursor
-    const cursor = document.getElementById('customCursor');
-  
-    document.addEventListener('mousemove', e => {
-      cursor.style.top = e.clientY + 'px';
-      cursor.style.left = e.clientX + 'px';
-    });
-  
-    const hoverTargets = document.querySelectorAll('a, button, .btn, .card, .social-link');
-  
-    hoverTargets.forEach(target => {
-      target.addEventListener('mouseenter', () => cursor.classList.add('cursor-grow'));
-      target.addEventListener('mouseleave', () => cursor.classList.remove('cursor-grow'));
-    });
-  
-    // Add floating animation to some elements
-    const floatingElements = document.querySelectorAll('.card-icon, .btn');
-    floatingElements.forEach(el => {
-      el.classList.add('floating');
-    });
+const menuButton = document.querySelector(".menu-toggle");
+const menu = document.querySelector("#site-nav");
+const compactLayout = matchMedia("(max-width: 43rem)");
+
+function setMenu(open) {
+  menuButton.hidden = !compactLayout.matches;
+  menuButton.setAttribute("aria-expanded", String(open));
+  menu.hidden = compactLayout.matches && !open;
+}
+
+function resetMenu() {
+  const restoreFocus = compactLayout.matches && menu.contains(document.activeElement);
+  setMenu(false);
+  if (restoreFocus) menuButton.focus();
+}
+
+menuButton.addEventListener("click", () => {
+  setMenu(menuButton.getAttribute("aria-expanded") !== "true");
+});
+
+menuButton.closest("nav").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+
+compactLayout.addEventListener("change", resetMenu);
+resetMenu();
+
+const form = document.querySelector("#message-form");
+
+if (form) {
+  const draft = document.querySelector("#draft-link");
+  const email = document.querySelector("#contact-email").getAttribute("href");
+
+  form.addEventListener("input", (event) => {
+    event.target.setCustomValidity("");
+    draft.hidden = true;
+    draft.removeAttribute("href");
   });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const name = fields.get("name").trim();
+    const subject = fields.get("subject").trim();
+    const message = fields.get("message").trim();
+    const emptyField = [...fields].find(([, value]) => !value.trim());
+    if (emptyField) {
+      const input = form.elements.namedItem(emptyField[0]);
+      input.setCustomValidity("Please enter a value.");
+      input.reportValidity();
+      return;
+    }
+
+    const body = `${message.replace(/\n/g, "\r\n")}\r\n\r\nFrom: ${name}`;
+    draft.href = `${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    draft.hidden = false;
+    draft.focus();
+  });
+
+  form.hidden = false;
+}
