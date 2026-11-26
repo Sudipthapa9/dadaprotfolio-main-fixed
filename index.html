@@ -3,69 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08100f">
   <title>Sudip Thapa</title>
   <style>
     :root {
       color-scheme: dark;
-      background: #080b10;
-      color: #edf1f7;
+      background: #08100f;
+      color: #edf6f1;
       font-family: "Segoe UI", system-ui, sans-serif;
+      --accent: #9fffd6;
+      --ease-out: cubic-bezier(.2, .75, .25, 1);
     }
 
     body {
+      position: relative;
+      isolation: isolate;
       display: grid;
+      min-height: 100vh;
       min-height: 100svh;
       margin: 0;
       place-items: center;
-      background: radial-gradient(ellipse at 50% 45%, #152032, transparent 60%);
+      background: radial-gradient(ellipse at 50% 62%, #122b25, transparent 66%);
+    }
+
+    .backdrop {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .backdrop::before {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(#a2ffe610 1px, transparent 1px),
+        linear-gradient(90deg, #a2ffe610 1px, transparent 1px);
+      background-position: center;
+      background-size: 3rem 3rem;
+      mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
+      content: "";
+    }
+
+    .backdrop::after {
+      position: absolute;
+      top: 51%;
+      left: 50%;
+      width: min(82vw, 62rem);
+      height: min(48vw, 24rem);
+      border: 1px solid #a2ffe624;
+      border-radius: 50%;
+      box-shadow: 0 0 3rem #75ffbf0a, inset 0 0 3rem #75ffbf0a;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      content: "";
     }
 
     main {
-      padding: 1.5rem;
+      display: grid;
+      justify-items: center;
+      padding: 3rem 1.25rem;
       text-align: center;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.75rem, 10vw, 7rem);
-      font-weight: 500;
-      letter-spacing: -0.07em;
+      font-size: clamp(2.65rem, 11vw, 10rem);
+      font-weight: 600;
+      letter-spacing: -.075em;
       line-height: 1.05;
+      text-wrap: balance;
+      animation: arrive 850ms var(--ease-out) both;
     }
 
-    a {
-      display: inline-grid;
-      width: 2.75rem;
-      height: 2.75rem;
-      margin-top: 1.5rem;
+    h1 span {
+      color: #a5c4b8;
+    }
+
+    .portfolio-link {
+      position: relative;
+      display: grid;
+      width: 3rem;
+      height: 3rem;
+      margin-top: clamp(1.25rem, 4vw, 2.5rem);
       border-radius: 50%;
       place-items: center;
+      animation: arrive 700ms var(--ease-out) 180ms both;
     }
 
-    a::before {
-      width: 0.5rem;
-      height: 0.5rem;
+    .portfolio-link::before,
+    .portfolio-link::after {
+      grid-area: 1 / 1;
       border-radius: 50%;
-      background: #79e8ff;
-      box-shadow: 0 0 1rem #79e8ff80;
       content: "";
     }
 
-    a:hover::before, a:focus-visible::before {
-      background: #fff;
-      box-shadow: 0 0 1.25rem #79e8ff;
+    .portfolio-link::before {
+      width: .5rem;
+      height: .5rem;
+      background: var(--accent);
+      box-shadow: 0 0 1rem #9fffd699;
+      transition: transform 280ms var(--ease-out), box-shadow 280ms;
     }
 
-    a:focus-visible {
-      outline: 2px solid #79e8ff;
+    .portfolio-link::after {
+      width: 1.375rem;
+      height: 1.375rem;
+      border: 1px solid #9fffd66b;
+      transition: transform 360ms var(--ease-out), border-color 280ms;
+    }
+
+    .portfolio-link:is(:hover, :focus-visible)::before {
+      transform: scale(1.35);
+      box-shadow: 0 0 1.5rem var(--accent);
+    }
+
+    .portfolio-link:is(:hover, :focus-visible)::after {
+      transform: scale(1.65);
+      border-color: var(--accent);
+    }
+
+    .portfolio-link:focus-visible {
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
+    }
+
+    .portfolio-link:active::before {
+      transform: scale(.8);
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(.9rem);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1, .portfolio-link {
+        animation: none;
+      }
+
+      .portfolio-link::before, .portfolio-link::after {
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true"></div>
   <main>
-    <h1>Sudip Thapa</h1>
-    <a href="html/index.html" aria-label="Open portfolio"></a>
+    <h1>Sudip <span>Thapa</span></h1>
+    <a class="portfolio-link" href="html/index.html" aria-label="Open portfolio"></a>
   </main>
 </body>
 </html>
