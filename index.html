@@ -3,15 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08100f">
+  <meta name="theme-color" content="#080e10">
   <title>Sudip Thapa</title>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face {
+      font-family: Manrope;
+      src: url("assets/fonts/manrope.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2");
+      font-style: italic;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: dark;
-      background: #08100f;
-      color: #edf6f1;
-      font-family: "Segoe UI", system-ui, sans-serif;
-      --accent: #9fffd6;
+      background: #080e10;
+      color: #f0f8f5;
+      font-family: Manrope, "Segoe UI", system-ui, sans-serif;
+      --mint: #acffda;
+      --ice: #a8e5ff;
       --ease-out: cubic-bezier(.2, .75, .25, 1);
     }
 
@@ -23,72 +40,174 @@
       min-height: 100svh;
       margin: 0;
       place-items: center;
-      background: radial-gradient(ellipse at 50% 62%, #122b25, transparent 66%);
     }
 
-    .backdrop {
-      position: absolute;
-      z-index: -1;
+    .backdrop,
+    .effects {
+      position: fixed;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
     }
 
+    .backdrop {
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 35% 38%, #14352e, transparent 48%),
+        radial-gradient(ellipse at 68% 62%, #15263a, transparent 48%);
+    }
+
     .backdrop::before {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(#a2ffe610 1px, transparent 1px),
-        linear-gradient(90deg, #a2ffe610 1px, transparent 1px);
+      background:
+        linear-gradient(#a2ffe614 1px, transparent 1px),
+        linear-gradient(90deg, #a2ffe614 1px, transparent 1px);
       background-position: center;
-      background-size: 3rem 3rem;
-      mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
+      background-size: 2.75rem 2.75rem;
+      mask-image: radial-gradient(ellipse at center, #000, transparent 74%);
       content: "";
     }
 
-    .backdrop::after {
+    .orbital-plane {
       position: absolute;
-      top: 51%;
-      left: 50%;
-      width: min(82vw, 62rem);
-      height: min(48vw, 24rem);
-      border: 1px solid #a2ffe624;
+      inset: 50% auto auto 50%;
+      width: min(86vw, 67rem);
+      aspect-ratio: 2.45;
+      translate: -50% -50%;
+      rotate: -14deg;
+      animation: revolve 40s linear infinite;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 0;
+      border: 1px solid #abffdf45;
       border-radius: 50%;
-      box-shadow: 0 0 3rem #75ffbf0a, inset 0 0 3rem #75ffbf0a;
-      transform: translate(-50%, -50%) rotate(-12deg);
-      content: "";
+      box-shadow: inset 0 0 2.5rem #6cffbd0b, 0 0 2.5rem #6cffbd0b;
+    }
+
+    .orbit--inner {
+      inset: 8% 4%;
+      border-color: #a8e5ff29;
+      box-shadow: none;
+    }
+
+    .orbiter {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: .35rem;
+      height: .35rem;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 .65rem .14rem #acffda9c;
+      offset-path: ellipse(50% 50% at 50% 50%);
+      animation: orbit 11s linear infinite;
+    }
+
+    .orbit--inner .orbiter {
+      width: .23rem;
+      height: .23rem;
+      background: var(--ice);
+      box-shadow: 0 0 .6rem .12rem #a8e5ff91;
+      offset-distance: 50%;
+      animation: orbit 17s linear -8.5s infinite reverse;
     }
 
     main {
       display: grid;
       justify-items: center;
-      padding: 3rem 1.25rem;
+      min-width: 0;
+      padding: 2rem 1rem;
       text-align: center;
+      animation: arrive 900ms var(--ease-out) both;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.65rem, 11vw, 10rem);
-      font-weight: 600;
-      letter-spacing: -.075em;
-      line-height: 1.05;
-      text-wrap: balance;
-      animation: arrive 850ms var(--ease-out) both;
+      font-size: clamp(2.5rem, 11.5vw, 10.5rem);
+      font-weight: 550;
+      letter-spacing: -.052em;
+      line-height: 1;
     }
 
-    h1 span {
-      color: #a5c4b8;
+    .wordmark {
+      position: relative;
+      display: inline-block;
+      padding: .06em .18em .16em .08em;
+      border: 0;
+      border-radius: .2em;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wordmark::before {
+      position: absolute;
+      inset: .06em .18em .16em .08em;
+      background: radial-gradient(
+        ellipse at var(--light-x, 50%) var(--light-y, 50%),
+        #85ffcb24, transparent min(43%, 8rem)
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 360ms var(--ease-out);
+      content: "";
+    }
+
+    .surname {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.25em;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -.015em;
+    }
+
+    .wordmark-text {
+      position: relative;
+      z-index: 1;
+      display: block;
+      color: transparent;
+      background: linear-gradient(110deg, #f4f7ee 28%, #c0e6d6 55%, #91cad3 96%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .wordmark-glow {
+      position: absolute;
+      z-index: 2;
+      inset: .06em .18em .16em .08em;
+      color: transparent;
+      background: radial-gradient(
+        circle at var(--light-x, 50%) var(--light-y, 50%),
+        #fff 0, var(--mint) .34em, var(--ice) .78em, transparent 1.65em
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms var(--ease-out);
+    }
+
+    .wordmark:is(:focus-visible, .is-lit) .wordmark-glow,
+    .wordmark.is-lit::before {
+      opacity: 1;
     }
 
     .portfolio-link {
-      position: relative;
       display: grid;
       width: 3rem;
       height: 3rem;
-      margin-top: clamp(1.25rem, 4vw, 2.5rem);
+      margin-top: .25rem;
       border-radius: 50%;
       place-items: center;
-      animation: arrive 700ms var(--ease-out) 180ms both;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .portfolio-link::before,
@@ -99,67 +218,230 @@
     }
 
     .portfolio-link::before {
-      width: .5rem;
-      height: .5rem;
-      background: var(--accent);
-      box-shadow: 0 0 1rem #9fffd699;
+      width: .45rem;
+      height: .45rem;
+      background: var(--mint);
+      box-shadow: 0 0 1rem #acffda99;
       transition: transform 280ms var(--ease-out), box-shadow 280ms;
     }
 
     .portfolio-link::after {
-      width: 1.375rem;
-      height: 1.375rem;
-      border: 1px solid #9fffd66b;
+      width: 1.45rem;
+      height: 1.45rem;
+      border: 1px solid #acffda70;
       transition: transform 360ms var(--ease-out), border-color 280ms;
     }
 
     .portfolio-link:is(:hover, :focus-visible)::before {
       transform: scale(1.35);
-      box-shadow: 0 0 1.5rem var(--accent);
+      box-shadow: 0 0 1.5rem var(--mint);
     }
 
     .portfolio-link:is(:hover, :focus-visible)::after {
-      transform: scale(1.65);
-      border-color: var(--accent);
+      transform: scale(1.55);
+      border-color: var(--mint);
     }
 
+    .wordmark:focus-visible,
     .portfolio-link:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
+      outline: 2px solid var(--mint);
+      outline-offset: 4px;
     }
 
-    .portfolio-link:active::before {
-      transform: scale(.8);
+    .effects {
+      z-index: 1;
+    }
+
+    .burst,
+    .spark {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .burst {
+      left: var(--burst-x);
+      top: var(--burst-y);
+    }
+
+    .burst::before {
+      position: absolute;
+      inset: -1rem;
+      border: 1px solid var(--ice);
+      border-radius: 50%;
+      box-shadow: 0 0 1.4rem #a8e5ff80;
+      animation: ripple 720ms var(--ease-out) both;
+      content: "";
+    }
+
+    .spark {
+      inset: -.13rem auto auto -.13rem;
+      width: .26rem;
+      height: .26rem;
+      background: var(--mint);
+      box-shadow: 0 0 .45rem var(--mint);
+      animation: scatter var(--spark-duration) var(--ease-out) both;
+    }
+
+    .spark:nth-child(3n) {
+      background: var(--ice);
+      box-shadow: 0 0 .45rem var(--ice);
+    }
+
+    .spark:nth-child(4n + 1) {
+      inset: -.32rem auto auto -.32rem;
+      width: .64rem;
+      height: .64rem;
+      background: #f1fff9;
+      clip-path: polygon(50% 0, 60% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    }
+
+    @keyframes revolve {
+      to { rotate: 346deg; }
+    }
+
+    @keyframes orbit {
+      from { offset-distance: 0%; }
+      to { offset-distance: 100%; }
     }
 
     @keyframes arrive {
-      from {
-        opacity: 0;
-        transform: translateY(.9rem);
-      }
+      from { opacity: 0; transform: translateY(.8rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-      to {
-        opacity: 1;
-        transform: translateY(0);
+    @keyframes ripple {
+      from { opacity: .65; transform: scale(.3); }
+      to { opacity: 0; transform: scale(5.5); }
+    }
+
+    @keyframes scatter {
+      from { opacity: 1; transform: translate(0, 0) scale(1); }
+      to { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.15); }
+    }
+
+    @media (max-width: 30rem) {
+      .orbital-plane {
+        width: min(89vw, 65vh);
+        aspect-ratio: 1.7;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      h1, .portfolio-link {
+      main, .orbital-plane, .orbiter, .orbit--inner .orbiter {
         animation: none;
       }
 
-      .portfolio-link::before, .portfolio-link::after {
+      .wordmark::before, .wordmark-glow, .portfolio-link::before, .portfolio-link::after {
         transition: none;
+      }
+
+      .effects {
+        display: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .wordmark-text {
+        color: ButtonText;
+      }
+
+      .wordmark-glow {
+        display: none;
+      }
+
+      .portfolio-link::before {
+        background: LinkText;
+        forced-color-adjust: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true">
+    <div class="orbital-plane">
+      <div class="orbit"><span class="orbiter"></span></div>
+      <div class="orbit orbit--inner"><span class="orbiter"></span></div>
+    </div>
+  </div>
   <main>
-    <h1>Sudip <span>Thapa</span></h1>
+    <h1>
+      <button class="wordmark" type="button">
+        <span class="wordmark-text">Sudip <span class="surname">Thapa</span></span>
+        <span class="wordmark-glow" aria-hidden="true">Sudip <span class="surname">Thapa</span></span>
+      </button>
+    </h1>
     <a class="portfolio-link" href="html/index.html" aria-label="Open portfolio"></a>
   </main>
+  <div class="effects" aria-hidden="true"></div>
+
+  <script>
+    const wordmark = document.querySelector(".wordmark");
+    const glow = document.querySelector(".wordmark-glow");
+    const effects = document.querySelector(".effects");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let lightTimeout;
+
+    function lightWordmark(x, y) {
+      const bounds = glow.getBoundingClientRect();
+      wordmark.style.setProperty("--light-x", `${x - bounds.left}px`);
+      wordmark.style.setProperty("--light-y", `${y - bounds.top}px`);
+      wordmark.classList.add("is-lit");
+    }
+
+    function resetLight() {
+      clearTimeout(lightTimeout);
+      wordmark.classList.remove("is-lit");
+    }
+
+    wordmark.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch" || reducedMotion.matches) return;
+      clearTimeout(lightTimeout);
+      lightWordmark(event.clientX, event.clientY);
+    });
+
+    wordmark.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "touch") resetLight();
+    });
+
+    wordmark.addEventListener("blur", () => {
+      resetLight();
+      wordmark.style.removeProperty("--light-x");
+      wordmark.style.removeProperty("--light-y");
+    });
+
+    wordmark.addEventListener("click", (event) => {
+      const bounds = wordmark.getBoundingClientRect();
+      const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
+      const y = event.detail ? event.clientY : bounds.top + bounds.height / 2;
+
+      lightWordmark(x, y);
+      clearTimeout(lightTimeout);
+      lightTimeout = setTimeout(resetLight, 700);
+      if (reducedMotion.matches) return;
+
+      if (effects.childElementCount >= 4) effects.firstElementChild.remove();
+      const burst = document.createElement("div");
+      burst.className = "burst";
+      burst.style.setProperty("--burst-x", `${x}px`);
+      burst.style.setProperty("--burst-y", `${y}px`);
+
+      const sparkCount = 16;
+      for (let index = 0; index < sparkCount; index++) {
+        const angle = (index + Math.random() * .6) * 2 * Math.PI / sparkCount;
+        const distance = 24 + Math.random() * 72;
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        spark.style.setProperty("--spark-x", `${Math.cos(angle) * distance}px`);
+        spark.style.setProperty("--spark-y", `${Math.sin(angle) * distance}px`);
+        spark.style.setProperty("--spark-duration", `${420 + Math.random() * 360}ms`);
+        burst.append(spark);
+      }
+
+      effects.append(burst);
+      setTimeout(() => burst.remove(), 900);
+    });
+
+    reducedMotion.addEventListener("change", resetLight);
+  </script>
 </body>
 </html>
