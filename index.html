@@ -1,15 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=html/index.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Redirecting…</title>
-  </head>
-  <body>
-    <p>
-      If you are not redirected automatically,
-      <a href="html/index.html">click here</a>.
-    </p>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudip Thapa</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #080b10;
+      color: #edf1f7;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      display: grid;
+      min-height: 100svh;
+      margin: 0;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 45%, #152032, transparent 60%);
+    }
+
+    main {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.75rem, 10vw, 7rem);
+      font-weight: 500;
+      letter-spacing: -0.07em;
+      line-height: 1.05;
+    }
+
+    a {
+      display: inline-grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-top: 1.5rem;
+      border-radius: 50%;
+      place-items: center;
+    }
+
+    a::before {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #79e8ff;
+      box-shadow: 0 0 1rem #79e8ff80;
+      content: "";
+    }
+
+    a:hover::before, a:focus-visible::before {
+      background: #fff;
+      box-shadow: 0 0 1.25rem #79e8ff;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #79e8ff;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sudip Thapa</h1>
+    <a href="html/index.html" aria-label="Open portfolio"></a>
+  </main>
+</body>
 </html>
